@@ -1,12 +1,14 @@
 package ua.edu.ucu.apps.orders.delivery;
 
 import java.util.List;
+import java.util.Objects;
 import ua.edu.ucu.apps.orders.order.Item;
 
-/** TODO: return a tracking note that starts with "Ukrposhta". */
+/** Delivers items via Ukrposhta and returns a tracking note. */
 public class PostDeliveryStrategy implements Delivery {
     @Override
     public String deliver(List<Item> items) {
-        throw new UnsupportedOperationException("TODO");
+        Objects.requireNonNull(items, "items must not be null");
+        return "Ukrposhta: dispatched " + items.size() + " item(s)";
     }
 }
